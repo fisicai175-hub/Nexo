@@ -18,10 +18,31 @@ const HISTORICO = [
     "source": "Informado pelo Nexo"
   },
   {
+    "offerId": "ml-amazfit-active-2",
+    "date": "2026-12-11",
+    "min": 632,
+    "max": 1270,
+    "source": "Informado pelo Nexo"
+  },
+  {
+    "offerId": "ml-jbl-tune-520bt",
+    "date": "2026-12-11",
+    "min": 208,
+    "max": 380,
+    "source": "Informado pelo Nexo"
+  },
+  {
     "offerId": "ml-redmi-note-15",
     "date": "2026-12-11",
     "min": 1410,
     "max": 2100,
+    "source": "Informado pelo Nexo"
+  },
+  {
+    "offerId": "ml-samsung-galaxy-a57-5g",
+    "date": "2026-12-11",
+    "min": 1700,
+    "max": 3599,
     "source": "Informado pelo Nexo"
   }
 ];

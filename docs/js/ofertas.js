@@ -35,5 +35,26 @@ const OFERTAS = [
     "url": "https://meli.la/1KrCqKb",
     "affiliate": true,
     "note": "preço varia conforme vendedor"
+  },
+  {
+    "id": "ml-samsung-galaxy-a57-5g",
+    "productId": "samsung-galaxy-a57-5g",
+    "store": "mercado-livre",
+    "url": "https://meli.la/2tNADCG",
+    "affiliate": true
+  },
+  {
+    "id": "ml-jbl-tune-520bt",
+    "productId": "jbl-tune-520bt",
+    "store": "mercado-livre",
+    "url": "https://meli.la/2L7euyj",
+    "affiliate": true
+  },
+  {
+    "id": "ml-amazfit-active-2",
+    "productId": "amazfit-active-2",
+    "store": "mercado-livre",
+    "url": "https://meli.la/1AvPA1j",
+    "affiliate": true
   }
 ];
