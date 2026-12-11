@@ -8,6 +8,9 @@
   <title>Nexo — Descubra melhor. Escolha com confiança.</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/produtos.js" defer></script>
+  <script src="js/ofertas.js" defer></script>
+  <script src="js/historico.js" defer></script>
+  <script src="js/dados.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -92,6 +95,15 @@
           <p>Uma primeira seleção de produtos escolhidos pelo Nexo.</p>
         </div>
         <div class="filter-row" id="filter-row" aria-label="Filtrar produtos"></div>
+        <div class="sort-row">
+          <label class="sr-only" for="sort-select">Ordenar produtos</label>
+          <select class="sort-select" id="sort-select">
+            <option value="relevancia">Ordenar: destaque</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+            <option value="nome">Nome (A–Z)</option>
+          </select>
+        </div>
         <div class="product-grid" id="product-grid" aria-live="polite"></div>
         <p class="demo-note"><span>ⓘ</span> Preços e disponibilidade podem mudar; confirme na loja antes de comprar. O Nexo pode receber comissão pelos links, sem custo adicional para você.</p>
       </div>

@@ -1,4 +1,4 @@
-// Nexo — página única de produto. Lê ?id=... e monta a página a partir de js/produtos.js.
+// Nexo — página única de produto. Lê ?id=... e monta a página com produtos, ofertas e histórico.
 
 const root = document.querySelector("#product-root");
 const productId = new URLSearchParams(window.location.search).get("id");
@@ -24,16 +24,73 @@ function renderNotFound() {
     </div>`;
 }
 
+function botaoOferta(oferta, principal) {
+  const loja = LOJAS[oferta.store] ? LOJAS[oferta.store].name : "loja";
+  const classe = principal ? "button button-primary" : "button button-secondary";
+  if (!oferta.url) return `<span class="${classe}" aria-disabled="true">Link em breve</span>`;
+  const rel = oferta.affiliate ? "sponsored nofollow noopener" : "nofollow noopener";
+  return `<a class="${classe}" href="${oferta.url}" target="_blank" rel="${rel}">Ver oferta — ${loja} <span>↗</span></a>`;
+}
+
+function renderOfertas(ofertas) {
+  if (!ofertas.length) return `<div class="review-placeholder"><span class="review-icon">◇</span><div><h3>Nenhuma oferta cadastrada</h3><p>Este produto ainda não tem loja vinculada.</p></div></div>`;
+  return `<div class="offer-list">${ofertas.map((oferta) => {
+    const loja = LOJAS[oferta.store] ? LOJAS[oferta.store].name : "Loja";
+    const reg = ultimoRegistro(historicoDoProduto(product.id).filter((r) => r.offerId === oferta.id));
+    return `<div class="offer-card">
+      <div><strong>${loja}</strong>
+        <span>${reg ? `${precoTexto(reg)} · conferido em ${dataBR(reg.date)}` : "Preço ainda não registrado"}</span>
+        ${oferta.note ? `<small>${oferta.note}</small>` : ""}
+      </div>
+      ${botaoOferta(oferta, false)}
+    </div>`;
+  }).join("")}</div>`;
+}
+
+function renderHistorico(dias) {
+  const box = document.querySelector("#historico-box");
+  const registros = historicoDoProduto(product.id, dias);
+  const resumo = resumoPrecos(registros);
+  document.querySelectorAll("[data-period]").forEach((b) => {
+    const ativo = (b.dataset.period || null) === (dias ? String(dias) : "");
+    b.classList.toggle("selected", ativo);
+    b.setAttribute("aria-pressed", String(ativo));
+  });
+  if (!resumo) { box.innerHTML = "<p>Nenhum registro de preço neste período.</p>"; return; }
+
+  let variacaoHtml = "—";
+  if (resumo.variacao !== null) {
+    const v = resumo.variacao;
+    const texto = `${v > 0 ? "+" : ""}${v.toFixed(1).replace(".", ",")}%`;
+    variacaoHtml = `<span class="${v < 0 ? "down" : v > 0 ? "up" : ""}">${texto}</span>`;
+  }
+  const grafico = registros.length >= 2
+    ? graficoSVG(registros)
+    : `<p class="chart-note">Histórico em construção: ${registros.length} registro desde ${dataBR(registros[0].date)}. O gráfico aparece a partir de 2 registros. O Nexo não preenche datas passadas sem dados reais.</p>`;
+  const linhas = [...registros].reverse().map((r) => {
+    const loja = (OFERTAS.find((o) => o.id === r.offerId) || {}).store;
+    return `<div class="spec-row"><span>${dataBR(r.date)}</span><span>${precoTexto(r)} · ${LOJAS[loja] ? LOJAS[loja].name : ""} · ${r.source}</span></div>`;
+  }).join("");
+
+  box.innerHTML = `
+    <div class="price-stats">
+      <div class="stat"><strong>Menor registrado</strong><span>${brl(resumo.menor)}</span></div>
+      <div class="stat"><strong>Maior registrado</strong><span>${brl(resumo.maior)}</span></div>
+      <div class="stat"><strong>Variação</strong><span>${variacaoHtml}</span></div>
+      <div class="stat"><strong>Registros</strong><span>${resumo.quantidade}</span></div>
+    </div>
+    ${grafico}
+    <div class="spec-table" role="table" aria-label="Registros de preço">${linhas}</div>`;
+}
+
 function renderProduct(p) {
-  const a = p.affiliate || {};
-  const hasLink = Boolean(a.url);
-  const priceText = a.price ? `${a.price}${a.updatedAt ? ` (atualizado em ${a.updatedAt})` : ""}` : "Consulte na loja";
-  const buyButton = hasLink
-    ? `<a class="button button-primary" href="${a.url}" target="_blank" rel="sponsored nofollow noopener">Ver oferta${a.store ? ` — ${a.store}` : ""} <span>↗</span></a>`
-    : `<span class="button button-primary" aria-disabled="true">Link de afiliado em breve</span>`;
-  const others = PRODUTOS.filter((item) => item.id !== p.id && item.category === p.category);
-  const compareOthers = others.length
-    ? others.map((item) => `<a class="compare-item" href="produto.html?id=${item.id}"><strong>${item.name}</strong><span>${item.subcategory || item.category}</span></a>`).join("")
+  const ofertas = ofertasDoProduto(p.id);
+  const principal = ofertas.find((o) => o.url) || ofertas[0];
+  const ultimo = ultimoRegistro(historicoDoProduto(p.id));
+  const temAfiliado = ofertas.some((o) => o.affiliate && o.url);
+  const outros = PRODUTOS.filter((item) => item.id !== p.id && item.category === p.category);
+  const comparar = outros.length
+    ? outros.map((item) => `<a class="compare-item" href="produto.html?id=${item.id}"><strong>${item.name}</strong><span>${item.subcategory || item.category}</span></a>`).join("")
     : `<div class="compare-item"><strong>Outras opções</strong><span>Produtos comparáveis serão adicionados futuramente</span></div>`;
 
   document.title = `${p.name} — Nexo`;
@@ -47,22 +104,21 @@ function renderProduct(p) {
       <section class="product-overview">
         <div class="product-gallery${p.image ? " has-image" : ""}"${p.image ? "" : ` role="img" aria-label="Ilustração conceitual de ${p.name}"`}>
           ${p.image ? `<img src="${p.image}" alt="${p.imageAlt || p.name}">` : `<span class="gallery-symbol" aria-hidden="true">${p.symbol}</span>`}
-          <span class="gallery-label">${p.image ? "FOTO ILUSTRATIVA DO ANÚNCIO" : p.demo === false ? "IMAGEM ILUSTRATIVA · FOTO EM BREVE" : "IMAGEM CONCEITUAL · PRODUTO FICTÍCIO"}</span>
+          <span class="gallery-label">${p.image ? "FOTO ILUSTRATIVA DO ANÚNCIO" : "IMAGEM ILUSTRATIVA · FOTO EM BREVE"}</span>
         </div>
         <div class="product-summary">
           <span class="product-category">${p.category.toUpperCase()}${p.subcategory ? ` · ${p.subcategory.toUpperCase()}` : ""}</span>
           <h1>${p.name}</h1>
           <p class="product-lead">${p.lead || p.description}</p>
-          ${p.demo === false ? "" : '<span class="demo-status">Produto e conteúdo demonstrativos</span>'}
           <div class="product-actions">
-            ${buyButton}
+            ${principal ? botaoOferta(principal, true) : '<span class="button button-primary" aria-disabled="true">Oferta em breve</span>'}
             <a class="button button-secondary" href="index.html#descobrir">Voltar ao catálogo <span>↗</span></a>
           </div>
-          <p class="affiliate-note">ⓘ O Nexo pode receber uma comissão por compras feitas pelos links desta página, sem custo adicional para você.</p>
+          ${temAfiliado ? '<p class="affiliate-note">ⓘ O Nexo pode receber uma comissão por compras feitas pelos links de afiliado desta página, sem custo adicional para você.</p>' : ""}
           <div class="product-meta">
             <div><strong>Categoria</strong>${p.category}</div>
-            <div><strong>Preço</strong>${priceText}</div>
-            <div><strong>Disponibilidade</strong>${hasLink ? "Consulte na loja" : "Não integrada"}</div>
+            <div><strong>Último preço registrado</strong>${ultimo ? `${precoTexto(ultimo)} (${dataBR(ultimo.date)})` : "Ainda não registrado"}</div>
+            <div><strong>Lojas</strong>${ofertas.length ? ofertas.map((o) => (LOJAS[o.store] || {}).name).join(", ") : "Nenhuma"}</div>
           </div>
         </div>
       </section>
@@ -79,21 +135,34 @@ function renderProduct(p) {
         </div>
       </section>
 
-      <section class="detail-section" id="especificacoes">
+      <section class="detail-section" id="onde-comprar">
+        <div class="detail-heading"><div class="eyebrow">OFERTAS</div><h2>Onde comprar</h2></div>
+        ${renderOfertas(ofertas)}
+      </section>
+
+      <section class="detail-section" id="historico">
         <div class="detail-heading">
-          <div class="eyebrow">FICHA TÉCNICA</div>
-          <h2>Especificações</h2>
+          <div class="eyebrow">MONITORAMENTO</div>
+          <h2>Histórico de preços</h2>
+          <p>Somente preços realmente conferidos. Os valores podem mudar a qualquer momento.</p>
         </div>
+        <div class="period-row" role="group" aria-label="Período">
+          <button class="filter-chip" data-period="30">30 dias</button>
+          <button class="filter-chip" data-period="90">90 dias</button>
+          <button class="filter-chip selected" data-period="">Tudo</button>
+        </div>
+        <div id="historico-box"></div>
+      </section>
+
+      <section class="detail-section" id="especificacoes">
+        <div class="detail-heading"><div class="eyebrow">FICHA TÉCNICA</div><h2>Especificações</h2></div>
         <div class="spec-table" role="table" aria-label="Especificações de ${p.name}">
           ${p.specs.map((s) => `<div class="spec-row" role="row"><span role="cell">${s.label}</span><span role="cell">${s.value}</span></div>`).join("")}
         </div>
       </section>
 
       <section class="detail-section" id="avaliacoes">
-        <div class="detail-heading">
-          <div class="eyebrow">EXPERIÊNCIAS E OPINIÕES</div>
-          <h2>Avaliações da comunidade</h2>
-        </div>
+        <div class="detail-heading"><div class="eyebrow">EXPERIÊNCIAS E OPINIÕES</div><h2>Avaliações da comunidade</h2></div>
         <div class="review-placeholder">
           <span class="review-icon">✳</span>
           <div><h3>As avaliações ainda não estão disponíveis</h3><p>Não exibimos notas ou depoimentos fictícios. Quando houver avaliações reais, elas aparecerão aqui.</p></div>
@@ -101,18 +170,19 @@ function renderProduct(p) {
       </section>
 
       <section class="detail-section" id="comparacao">
-        <div class="detail-heading">
-          <div class="eyebrow">ANÁLISE COMPARATIVA</div>
-          <h2>Compare com outras opções</h2>
-        </div>
+        <div class="detail-heading"><div class="eyebrow">ANÁLISE COMPARATIVA</div><h2>Compare com outras opções</h2></div>
         <div class="compare-preview">
           <div class="compare-item"><strong>${p.name}</strong><span>Produto desta página</span></div>
-          ${compareOthers}
+          ${comparar}
         </div>
       </section>
 
-      <p class="product-disclaimer">${p.demo === false ? "Nota: preço e disponibilidade podem mudar a qualquer momento. Confirme os valores na loja antes de comprar." : `Nota: ${p.name} é um produto fictício criado para demonstrar a estrutura da página. Especificações, preços, avaliações, disponibilidade e links de compra não foram integrados.`}</p>
+      <p class="product-disclaimer">Nota: preço e disponibilidade podem mudar a qualquer momento. Confirme os valores na loja antes de comprar.</p>
     </div>`;
+
+  document.querySelectorAll("[data-period]").forEach((b) =>
+    b.addEventListener("click", () => renderHistorico(b.dataset.period ? Number(b.dataset.period) : null)));
+  renderHistorico(null);
 }
 
 if (product) renderProduct(product); else renderNotFound();

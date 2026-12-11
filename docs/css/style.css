@@ -268,3 +268,27 @@ a.compare-item:hover { border-color: var(--accent); }
 .product-gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .product-gallery.has-image .gallery-label { z-index: 2; padding: 5px 9px; border-radius: 20px; background: rgba(7, 15, 28, .72); color: #b7c9e4; }
 @media (max-width: 650px) { .product-art.has-image { height: 190px; } }
+
+/* Evolução 08 — ofertas, histórico de preços e ordenação */
+.offer-list { display: grid; gap: 12px; }
+.offer-card { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 16px 18px; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; background: rgba(255,255,255,.03); }
+.offer-card strong { display: block; margin-bottom: 4px; }
+.offer-card span { color: var(--muted); font-size: 14px; }
+.offer-card small { display: block; margin-top: 4px; color: var(--muted-dark); font-size: 12px; }
+.period-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.price-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.stat { padding: 14px; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; background: rgba(255,255,255,.03); }
+.stat strong { display: block; margin-bottom: 4px; color: var(--muted-dark); font-size: 12px; font-weight: 600; }
+.stat span { font-size: 18px; font-weight: 700; }
+.stat .down { color: var(--mint); }
+.stat .up { color: #ff8f8f; }
+.price-chart { display: block; width: 100%; height: auto; margin-bottom: 16px; }
+.chart-line { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.chart-band { fill: rgba(114,167,255,.14); stroke: none; }
+.chart-dot { fill: var(--mint); }
+.chart-text { fill: #8fa3c4; font-size: 11px; }
+.chart-note { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+.sort-row { display: flex; justify-content: flex-end; margin: 12px 0 4px; }
+.sort-select { padding: 9px 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; background: rgba(255,255,255,.04); color: inherit; font: inherit; font-size: 14px; }
+.sort-select option { background: #0d1424; color: #e9efff; }
+@media (max-width: 650px) { .price-stats { grid-template-columns: 1fr 1fr; } .sort-row { justify-content: flex-start; } }

@@ -92,3 +92,46 @@ Copie um bloco em `js/produtos.js`, troque o `id` e os campos. O card no catálo
 - Novo campo opcional `image` (e `imageAlt`) em `js/produtos.js`. Sem imagem, o card e a página continuam usando o símbolo.
 - Imagens ficam na pasta `img/`. Foto da Caneca GTA 6 adicionada (900x900, ~100 KB).
 - Antes de publicar, confirme que você pode usar a foto do anúncio (termos do programa de afiliados da loja ou autorização do vendedor).
+
+
+## Evolução 08 — Nova estrutura de dados e histórico de preços
+
+Os dados agora são separados em arquivos:
+- `js/produtos.js`: dados permanentes do produto (nome, ficha técnica, imagem). Sem preço e sem link.
+- `js/ofertas.js`: lojas e ofertas (produto + loja + link). `affiliate: true` só para links gerados no seu painel. `url` vazio deixa o botão desativado.
+- `js/historico.js`: registros reais de preço (data, faixa mínima e máxima, fonte). Nunca preencha datas em que o preço não foi conferido.
+- `js/dados.js`: funções que combinam tudo (preço, menor e maior registro, variação, gráfico).
+
+Novidades:
+- Página de produto com "Onde comprar" e "Histórico de preços" (menor, maior, variação, registros, períodos de 30/90 dias e gráfico a partir de 2 registros).
+- Catálogo com pesquisa em tempo real, ordenação (destaque, menor preço, maior preço, nome) e preço vindo do histórico.
+- O link de afiliado da caneca foi removido do código. A oferta da Shopee ficou sem URL até haver um link aprovado.
+
+### Como atualizar um preço
+Adicione uma linha em `js/historico.js` com o `offerId`, a data de hoje, `min`, `max` e a fonte.
+
+
+## Evolução 09 — Cadastro por planilha
+
+Agora os produtos são cadastrados em uma planilha, não no código.
+
+- `dados/nexo-planilha.xlsx`: planilha com as abas LEIA-ME, Produtos, Especificacoes, Pontos, Lojas, Ofertas e Historico. Já vem preenchida com os produtos atuais.
+- `ferramentas/gerar_dados.py`: lê a planilha, valida tudo e gera `js/produtos.js`, `js/ofertas.js` e `js/historico.js`.
+
+### Fluxo de trabalho
+1. Edite a planilha (novo produto, nova oferta, novo preço no Historico) e salve.
+2. Na pasta do projeto, rode `python3 ferramentas/gerar_dados.py` (na primeira vez, `pip install openpyxl`).
+3. Abra o `index.html` para conferir e publique.
+
+Use `--simular` para só validar sem gravar nada.
+
+### O que o gerador confere
+- ids únicos e sem espaço ou acento; referências entre abas (oferta de produto inexistente, por exemplo) e listas de valores válidos.
+- datas e preços válidos, preço mínimo não maior que o máximo, e nenhuma data no futuro.
+- avisa sobre links com parâmetros de rastreamento (gclid, utm_, matt_), oferta de afiliado sem link, produto sem oferta e oferta sem preço registrado.
+- se houver qualquer erro, nada é gravado e os arquivos do site continuam como estavam.
+
+### Importante
+- Os três arquivos em `js/` passam a ser gerados: não edite à mão, as alterações seriam perdidas.
+- Guarde cópias da planilha. Ela é agora a sua base de dados.
+- O selo do card é opcional; se ficar vazio, o card não mostra etiqueta.
