@@ -94,5 +94,53 @@ const PRODUTOS = [
         "value": "Detalhes variam conforme o vendedor; confirme no anúncio"
       }
     ]
+  },
+  {
+    "id": "redmi-note-15",
+    "name": "redmi note 15",
+    "category": "Eletronicos",
+    "subcategory": "Eletronicos",
+    "symbol": "▯",
+    "image": "img/redmi-note-15.jpg",
+    "imageAlt": "redmi note 15",
+    "tag": "NOVO",
+    "description": "tela AMOLED de 6,77 polegadas , Full HD, tela 120Hz com HyperOS 2",
+    "lead": "tela AMOLED de 6,77 polegadas , Full HD, tela 120Hz com HyperOS 2",
+    "pros": [],
+    "cons": [],
+    "specs": [
+      {
+        "label": "Tela",
+        "value": "AMOLED de 6,77 Pol"
+      },
+      {
+        "label": "Memoria e Armazenamento",
+        "value": "6 GB, 8 GB ou 12 GB de RAM; 128 a 512 GB de Armazenamento"
+      },
+      {
+        "label": "Bateria e carregamento",
+        "value": "5520 mAh , carregamento rapido de 45 W e carregamento reverso de 18 W"
+      },
+      {
+        "label": "Sistema e conectividade",
+        "value": "Android 15 HyperOS 2, 5g, bluetooth 5.3, NFC e infravermelho"
+      },
+      {
+        "label": "Resistencia e dimensões",
+        "value": "certificação IP65/IP66, 166 x 74,4 x 7,4 mme 178 g"
+      },
+      {
+        "label": "Processador e GPU",
+        "value": "Qualcomm Snapdragon 6 Gen3 + Adreno710"
+      },
+      {
+        "label": "Cameras traseiras",
+        "value": "Camera principal de 108 MP + sensor de profundidade de 2 MP; gravação em ate Full HD 60 FPS"
+      },
+      {
+        "label": "Camera frontal",
+        "value": "20 MP"
+      }
+    ]
   }
 ];

@@ -16,5 +16,12 @@ const HISTORICO = [
     "min": 2984,
     "max": 2984,
     "source": "Informado pelo Nexo"
+  },
+  {
+    "offerId": "ml-redmi-note-15",
+    "date": "2026-12-11",
+    "min": 1619,
+    "max": 2559,
+    "source": "informado pelo Nexo"
   }
 ];
