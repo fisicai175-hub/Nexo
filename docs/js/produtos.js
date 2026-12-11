@@ -97,15 +97,15 @@ const PRODUTOS = [
   },
   {
     "id": "redmi-note-15",
-    "name": "redmi note 15",
-    "category": "Eletronicos",
-    "subcategory": "Eletronicos",
+    "name": "Redmi note 15",
+    "category": "Eletrônicos",
+    "subcategory": "Smartphones",
     "symbol": "▯",
     "image": "img/redmi-note-15.jpg",
     "imageAlt": "redmi note 15",
     "tag": "NOVO",
-    "description": "tela AMOLED de 6,77 polegadas , Full HD, tela 120Hz com HyperOS 2",
-    "lead": "tela AMOLED de 6,77 polegadas , Full HD, tela 120Hz com HyperOS 2",
+    "description": "Tela AMOLED de 6,77 polegadas , Full HD, tela 120Hz com HyperOS 2",
+    "lead": "Tela AMOLED de 6,77 polegadas , Full HD, tela 120Hz com HyperOS 2",
     "pros": [],
     "cons": [],
     "specs": [
@@ -127,7 +127,7 @@ const PRODUTOS = [
       },
       {
         "label": "Resistencia e dimensões",
-        "value": "certificação IP65/IP66, 166 x 74,4 x 7,4 mme 178 g"
+        "value": "Certificação IP65/IP66, 166 x 74,4 x 7,4 mme 178 g"
       },
       {
         "label": "Processador e GPU",
