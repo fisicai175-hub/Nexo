@@ -4,17 +4,17 @@
 
 const HISTORICO = [
   {
-    "offerId": "ml-poco-x8-pro",
-    "date": "2016-11-29",
-    "min": 2984,
-    "max": 2990,
-    "source": "Informado pelo Nexo"
-  },
-  {
     "offerId": "shopee-caneca-gta-6",
-    "date": "2026-12-01",
+    "date": "2026-12-04",
     "min": 28,
     "max": 55.9,
     "source": "Informado pelo Nexo (faixa entre vendedores)"
+  },
+  {
+    "offerId": "ml-poco-x8-pro",
+    "date": "2026-12-10",
+    "min": 2984,
+    "max": 2984,
+    "source": "Informado pelo Nexo"
   }
 ];

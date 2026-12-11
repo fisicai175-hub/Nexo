@@ -17,8 +17,8 @@ const OFERTAS = [
     "productId": "poco-x8-pro",
     "store": "mercado-livre",
     "url": "https://meli.la/1W1LhJr",
-    "affiliate": false,
-    "note": "Link direto da loja, usado apenas para teste."
+    "affiliate": true,
+    "note": "preço variado conforme data"
   },
   {
     "id": "shopee-caneca-gta-6",

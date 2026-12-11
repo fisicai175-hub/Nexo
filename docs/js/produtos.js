@@ -9,6 +9,8 @@ const PRODUTOS = [
     "category": "Eletrônicos",
     "subcategory": "Smartphones",
     "symbol": "▯",
+    "image": "img/poco-x8-pro.jpg",
+    "imageAlt": "poco x8 pro",
     "tag": "NOVO",
     "description": "Smartphone 5G com tela AMOLED de 6,59\" a 120 Hz, bateria de 6.500 mAh e carregamento de 100 W.",
     "lead": "Smartphone 5G com processador MediaTek Dimensity 8500 Ultra, tela AMOLED de 6,59\" a 120 Hz, bateria de 6.500 mAh com carregamento de 100 W e câmera principal de 50 MP com OIS.",
