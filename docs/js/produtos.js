@@ -275,6 +275,7 @@ const PRODUTOS = [
     "subcategory": "Smartwatches",
     "symbol": "◎",
     "image": "img/amazfit-active-2.jpg",
+    "imageAlt": "Amazfit Active 2",
     "tag": "",
     "description": "Smartwatch com tela AMOLED de 1,32 polegada, GPS de dupla frequência e até 10 dias de bateria.",
     "lead": "Smartwatch redondo da Amazfit com tela AMOLED de 1,32 polegada, GPS com mapas offline, mais de 160 modos esportivos, resistência de 5 ATM e até 10 dias de bateria em uso típico.",
@@ -327,6 +328,151 @@ const PRODUTOS = [
       {
         "label": "Observação",
         "value": "Existem versões padrão e Premium, com materiais e acabamento diferentes; confirme no anúncio"
+      }
+    ]
+  },
+  {
+    "id": "playstation-5-slim",
+    "name": "Sony PlayStation 5 Slim",
+    "category": "Vídeo games",
+    "subcategory": "Consoles",
+    "symbol": "▣",
+    "image": "img/playstation-5.jpg",
+    "imageAlt": "Playstation 5",
+    "tag": "",
+    "description": "Console da Sony com SSD de 1 TB, ray tracing e compatibilidade com jogos de PS4, em versões com ou sem leitor de disco.",
+    "lead": "Versão compacta do PlayStation 5, com a mesma CPU, GPU e memória do modelo original em um corpo menor. Vem na Edição Digital (sem leitor de disco) ou com leitor, e roda jogos de PS5 e de PS4.",
+    "pros": [
+      "SSD rápido, que reduz os tempos de carregamento dos jogos",
+      "Mesma CPU, GPU e memória do PS5 original em um corpo menor e mais leve",
+      "Compatível com jogos de PS4, além dos de PS5",
+      "Suporte a ray tracing"
+    ],
+    "cons": [
+      "A Edição Digital não lê discos; o leitor é vendido separadamente",
+      "O suporte vertical é vendido separadamente"
+    ],
+    "specs": [
+      {
+        "label": "Versões",
+        "value": "Edição Digital (sem leitor de disco) e versão com leitor de disco; a Edição Digital aceita um leitor vendido à parte"
+      },
+      {
+        "label": "Processador",
+        "value": "AMD Ryzen Zen 2, 8 núcleos e 16 threads, até 3,5 GHz (frequência variável)"
+      },
+      {
+        "label": "Placa de vídeo (GPU)",
+        "value": "AMD Radeon RDNA 2 com aceleração de ray tracing, até 2,23 GHz e 10,3 TFLOPS"
+      },
+      {
+        "label": "Memória",
+        "value": "16 GB GDDR6, 448 GB/s de largura de banda"
+      },
+      {
+        "label": "Armazenamento",
+        "value": "SSD de 1 TB na maioria das versões à venda, com leitura bruta de 5,5 GB/s; confira a capacidade no anúncio"
+      },
+      {
+        "label": "Mídia",
+        "value": "Versão com leitor: Blu-ray 4K Ultra HD, Blu-ray e DVD. Edição Digital: jogos baixados da PlayStation Store"
+      },
+      {
+        "label": "Compatibilidade",
+        "value": "Jogos de PS5 e de PS4"
+      },
+      {
+        "label": "Peso",
+        "value": "Cerca de 2,6 kg na Edição Digital"
+      },
+      {
+        "label": "Na caixa",
+        "value": "Console e controle sem fio DualSense; o conteúdo varia conforme o pacote, e alguns incluem jogos"
+      },
+      {
+        "label": "Suporte vertical",
+        "value": "Vendido separadamente"
+      },
+      {
+        "label": "Observação",
+        "value": "Versões, cores e pacotes variam conforme o vendedor; confirme no anúncio"
+      }
+    ]
+  },
+  {
+    "id": "xbox-series-s",
+    "name": "Microsoft Xbox Series S",
+    "category": "Vídeo games",
+    "subcategory": "Consoles",
+    "symbol": "▣",
+    "image": "img/xbox-series-s.jpg",
+    "imageAlt": "Xbox Series S",
+    "tag": "",
+    "description": "Console da Microsoft totalmente digital, compacto, com SSD NVMe, ray tracing e jogos em até 1440p e 120 FPS.",
+    "lead": "O console mais compacto da geração Xbox Series: não usa discos, joga em até 1440p (com upscale para 4K) e roda milhares de jogos de quatro gerações do Xbox.",
+    "pros": [
+      "Compacto, com cerca de 6,5 x 15,1 x 27,5 cm",
+      "Roda milhares de jogos de quatro gerações do Xbox",
+      "Armazenamento expansível por cartão ou HD externo",
+      "Ray tracing, HDR e HDMI 2.1"
+    ],
+    "cons": [
+      "Não tem leitor de disco: só jogos digitais",
+      "A versão de 512 GB tem pouco espaço, e a expansão é vendida separadamente",
+      "Foi pensado para 1440p; o 4K vem de upscale, e não de renderização nativa"
+    ],
+    "specs": [
+      {
+        "label": "Tipo",
+        "value": "Console totalmente digital, sem leitor de disco"
+      },
+      {
+        "label": "Processador",
+        "value": "CPU AMD Zen 2 personalizada de 8 núcleos a 3,6 GHz (3,4 GHz com SMT)"
+      },
+      {
+        "label": "Placa de vídeo (GPU)",
+        "value": "AMD RDNA 2 personalizada, 4 TFLOPS e 20 unidades de computação a 1,565 GHz"
+      },
+      {
+        "label": "Memória",
+        "value": "10 GB GDDR6 com barramento de 128 bits"
+      },
+      {
+        "label": "Armazenamento",
+        "value": "SSD NVMe de 512 GB; também existem versões de 1 TB"
+      },
+      {
+        "label": "Expansão de armazenamento",
+        "value": "Cartão de expansão Seagate de 1 TB ou HD externo USB 3.1, vendidos separadamente"
+      },
+      {
+        "label": "Resolução e desempenho",
+        "value": "Jogos em até 1440p, com upscale para 4K, e até 120 FPS em jogos e telas compatíveis"
+      },
+      {
+        "label": "Recursos",
+        "value": "Ray tracing por hardware (DirectX Raytracing), HDR e HDMI 2.1"
+      },
+      {
+        "label": "Conexões",
+        "value": "1 HDMI 2.1, 3 USB 3.1 Gen 1, Wi-Fi dual band 802.11ac e Ethernet gigabit"
+      },
+      {
+        "label": "Compatibilidade",
+        "value": "Milhares de jogos de quatro gerações do Xbox; aproveita acessórios do Xbox One"
+      },
+      {
+        "label": "Dimensões e peso",
+        "value": "6,5 x 15,1 x 27,5 cm; cerca de 1,93 kg"
+      },
+      {
+        "label": "Na caixa",
+        "value": "Console e controle sem fio Xbox; o conteúdo varia conforme o pacote"
+      },
+      {
+        "label": "Observação",
+        "value": "Existem versões de 512 GB e 1 TB, em branco ou preto; confirme no anúncio"
       }
     ]
   }

@@ -44,5 +44,19 @@ const HISTORICO = [
     "min": 1700,
     "max": 3599,
     "source": "Informado pelo Nexo"
+  },
+  {
+    "offerId": "ml-playstation-5-slim",
+    "date": "2026-12-13",
+    "min": 3300,
+    "max": 9390,
+    "source": "Informado pelo Nexo"
+  },
+  {
+    "offerId": "ml-xbox-series-s",
+    "date": "2026-12-13",
+    "min": 1992,
+    "max": 5800,
+    "source": "Informado pelo Nexo"
   }
 ];
