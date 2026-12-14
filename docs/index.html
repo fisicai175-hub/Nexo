@@ -11,6 +11,7 @@
   <script src="js/ofertas.js" defer></script>
   <script src="js/historico.js" defer></script>
   <script src="js/dados.js" defer></script>
+  <script src="js/busca.js" defer></script>
   <script src="js/app.js" defer></script>
   <meta name="google-site-verification" content="Bj8cdo1ybyXCm7Q7QOvFCS0Zm2WJv3Q2GFtem7itIn8" />
 </head>
@@ -67,12 +68,22 @@
 
     <section class="search-section container" aria-label="Pesquisar produtos">
       <div class="search-panel">
-        <div class="search-heading"><span class="search-icon">⌕</span><div><strong>O que você está procurando?</strong><small>Pesquise por produto, categoria ou característica.</small></div></div>
-        <form class="search-form" id="search-form">
-          <label class="sr-only" for="product-search">Pesquisar produtos</label>
-          <input id="product-search" type="search" placeholder="Ex.: celular 5G ou caneca" autocomplete="off">
-          <button class="button button-primary" type="submit">Pesquisar <span>→</span></button>
-        </form>
+        <div class="search-heading"><span class="search-icon">⌕</span><div><strong>O que você está procurando?</strong><small>Digite um produto ou descreva o que precisa: categoria, prioridades e orçamento.</small></div></div>
+        <div class="search-main">
+          <form class="search-form" id="search-form">
+            <label class="sr-only" for="product-search">Pesquisar produtos</label>
+            <input id="product-search" type="search" placeholder="Ex.: celular para jogos com boa bateria até R$ 2.000" autocomplete="off">
+            <button class="button button-primary" type="submit">Pesquisar <span>→</span></button>
+          </form>
+          <div class="search-examples" aria-label="Exemplos de busca">
+            <span>Experimente:</span>
+            <button type="button" data-example="celular para jogos com boa bateria">Celular para jogos</button>
+            <button type="button" data-example="fone bluetooth com bateria longa">Fone com bateria longa</button>
+            <button type="button" data-example="console para jogar">Console para jogar</button>
+            <button type="button" data-example="celular com boa câmera até R$ 2.000">Câmera até R$ 2.000</button>
+          </div>
+          <p class="search-status" id="search-status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -89,12 +100,14 @@
       </div>
     </section>
 
+
     <section class="section discover-section" id="descobrir">
       <div class="container">
         <div class="section-heading discover-heading">
           <div><div class="eyebrow">CURADORIA NEXO</div><h2>Descobertas em <span>destaque.</span></h2></div>
           <p>Uma primeira seleção de produtos escolhidos pelo Nexo.</p>
         </div>
+        <div id="search-insight" aria-live="polite"></div>
         <div class="filter-row" id="filter-row" aria-label="Filtrar produtos"></div>
         <div class="sort-row">
           <label class="sr-only" for="sort-select">Ordenar produtos</label>

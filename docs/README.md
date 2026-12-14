@@ -148,3 +148,14 @@ Use `--simular` para só validar sem gravar nada.
 - O site é um GitHub Pages de projeto (`/Nexo/`). Um `robots.txt` colocado dentro desta pasta seria servido em `/Nexo/robots.txt`, não na raiz do domínio `github.io`; por isso não foi criado um arquivo que daria uma falsa impressão de controlar o rastreamento do domínio.
 
 Depois de publicar, envie `https://fisicai175-hub.github.io/Nexo/sitemap.xml` no Google Search Console. O envio do sitemap ajuda a descoberta das URLs, mas não garante indexação ou posicionamento.
+
+## Evolução — Busca inteligente unificada
+
+- Há **um só campo de busca**. Ele entende nome de produto, categoria, prioridades e orçamento, e mostra os resultados no próprio catálogo, com os motivos de cada um. A seção "Comparar" separada foi removida.
+- `js/busca.js` (substitui `js/comparador.js`): interpreta a busca por regras explicáveis, sem IA generativa e sem consultar lojas.
+- Exemplos que ela entende: "celular para jogos com boa bateria", "console leve", "relógio resistente à água", "celular com boa câmera até R$ 2.000", "fone barato".
+- Prioridades reconhecidas: desempenho, bateria, tela, câmera, armazenamento, portabilidade, resistência, conectividade e preço. Cada uma lê números da ficha técnica (mAh, horas, Hz, MP, GB, TFLOPS, kg, IP/ATM, versão do Bluetooth).
+- **Comparação justa:** produtos só são comparados com os da mesma subcategoria e com a mesma unidade (mAh com mAh, horas com horas). Dado ausente nunca é presumido: aparece como "sem dados cadastrados sobre".
+- Orçamento ("até R$ 2.000", "até 2 mil"): usa o menor preço registrado no histórico; produtos sem preço registrado ficam por último e avisam.
+- Categorias novas funcionam sozinhas pelo nome da subcategoria. Para sinônimos (ex.: "celular" para Smartphones), edite a lista `SIN` no início do `busca.js`.
+- A ordem indica correspondência com o pedido, não nota de qualidade.
