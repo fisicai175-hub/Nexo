@@ -1,7 +1,10 @@
 // Nexo — página única de produto. Lê ?id=... e monta a página com produtos, ofertas e histórico.
 
 const root = document.querySelector("#product-root");
-const productId = new URLSearchParams(window.location.search).get("id");
+const emPaginaEstatica = /\/produtos\/[^/]+\.html$/.test(window.location.pathname);
+const BASE = emPaginaEstatica ? "../" : "";
+const slugNaUrl = emPaginaEstatica ? window.location.pathname.split("/").pop().replace(/\.html$/, "") : null;
+const productId = slugNaUrl || new URLSearchParams(window.location.search).get("id");
 const product = PRODUTOS.find((item) => item.id === productId);
 
 function listOrPlaceholder(items, placeholder) {
@@ -18,7 +21,7 @@ function renderNotFound() {
         <div>
           <h3>Produto não encontrado</h3>
           <p>O endereço pode estar incorreto ou o produto ainda não foi cadastrado.</p>
-          <p><a class="text-link" href="index.html#descobrir">Voltar ao catálogo ↗</a></p>
+          <p><a class="text-link" href="${BASE}index.html#descobrir">Voltar ao catálogo ↗</a></p>
         </div>
       </div>
     </div>`;
@@ -90,20 +93,21 @@ function renderProduct(p) {
   const temAfiliado = ofertas.some((o) => o.affiliate && o.url);
   const outros = PRODUTOS.filter((item) => item.id !== p.id && item.category === p.category);
   const comparar = outros.length
-    ? outros.map((item) => `<a class="compare-item" href="produto.html?id=${item.id}"><strong>${item.name}</strong><span>${item.subcategory || item.category}</span></a>`).join("")
+    ? outros.map((item) => `<a class="compare-item" href="${BASE}produtos/${item.id}.html"><strong>${item.name}</strong><span>${item.subcategory || item.category}</span></a>`).join("")
     : `<div class="compare-item"><strong>Outras opções</strong><span>Produtos comparáveis serão adicionados futuramente</span></div>`;
 
   document.title = `${p.name} — Nexo`;
-  document.querySelector("#meta-description").setAttribute("content", p.description);
+  const metaDescricao = document.querySelector('meta[name="description"]');
+  if (metaDescricao) metaDescricao.setAttribute("content", p.description);
 
   root.innerHTML = `
     <nav class="breadcrumbs" aria-label="Caminho de navegação">
-      <a href="index.html">Início</a><span> / </span><a href="index.html#descobrir">Descobrir</a><span> / </span><span>${p.name}</span>
+      <a href="${BASE}index.html">Início</a><span> / </span><a href="${BASE}index.html#descobrir">Descobrir</a><span> / </span><span>${p.name}</span>
     </nav>
     <div class="product-page">
       <section class="product-overview">
         <div class="product-gallery${p.image ? " has-image" : ""}"${p.image ? "" : ` role="img" aria-label="Ilustração conceitual de ${p.name}"`}>
-          ${p.image ? `<img src="${p.image}" alt="${p.imageAlt || p.name}">` : `<span class="gallery-symbol" aria-hidden="true">${p.symbol}</span>`}
+          ${p.image ? `<img src="${emPaginaEstatica ? "../" : ""}${p.image}" alt="${p.imageAlt || p.name}">` : `<span class="gallery-symbol" aria-hidden="true">${p.symbol}</span>`}
           <span class="gallery-label">${p.image ? "FOTO ILUSTRATIVA DO ANÚNCIO" : "IMAGEM ILUSTRATIVA · FOTO EM BREVE"}</span>
         </div>
         <div class="product-summary">
@@ -112,7 +116,7 @@ function renderProduct(p) {
           <p class="product-lead">${p.lead || p.description}</p>
           <div class="product-actions">
             ${principal ? botaoOferta(principal, true) : '<span class="button button-primary" aria-disabled="true">Oferta em breve</span>'}
-            <a class="button button-secondary" href="index.html#descobrir">Voltar ao catálogo <span>↗</span></a>
+            <a class="button button-secondary" href="${BASE}index.html#descobrir">Voltar ao catálogo <span>↗</span></a>
           </div>
           ${temAfiliado ? '<p class="affiliate-note">ⓘ O Nexo pode receber uma comissão por compras feitas pelos links de afiliado desta página, sem custo adicional para você.</p>' : ""}
           <div class="product-meta">

@@ -276,7 +276,7 @@ const PRODUTOS = [
     "symbol": "◎",
     "image": "img/amazfit-active-2.jpg",
     "imageAlt": "Amazfit Active 2",
-    "tag": "",
+    "tag": "NOVO",
     "description": "Smartwatch com tela AMOLED de 1,32 polegada, GPS de dupla frequência e até 10 dias de bateria.",
     "lead": "Smartwatch redondo da Amazfit com tela AMOLED de 1,32 polegada, GPS com mapas offline, mais de 160 modos esportivos, resistência de 5 ATM e até 10 dias de bateria em uso típico.",
     "pros": [
@@ -338,8 +338,8 @@ const PRODUTOS = [
     "subcategory": "Consoles",
     "symbol": "▣",
     "image": "img/playstation-5.jpg",
-    "imageAlt": "Playstation 5",
-    "tag": "",
+    "imageAlt": "Playstation 5 Slim",
+    "tag": "NOVO",
     "description": "Console da Sony com SSD de 1 TB, ray tracing e compatibilidade com jogos de PS4, em versões com ou sem leitor de disco.",
     "lead": "Versão compacta do PlayStation 5, com a mesma CPU, GPU e memória do modelo original em um corpo menor. Vem na Edição Digital (sem leitor de disco) ou com leitor, e roda jogos de PS5 e de PS4.",
     "pros": [
@@ -407,7 +407,7 @@ const PRODUTOS = [
     "symbol": "▣",
     "image": "img/xbox-series-s.jpg",
     "imageAlt": "Xbox Series S",
-    "tag": "",
+    "tag": "NOVO",
     "description": "Console da Microsoft totalmente digital, compacto, com SSD NVMe, ray tracing e jogos em até 1440p e 120 FPS.",
     "lead": "O console mais compacto da geração Xbox Series: não usa discos, joga em até 1440p (com upscale para 4K) e roda milhares de jogos de quatro gerações do Xbox.",
     "pros": [

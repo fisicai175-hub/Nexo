@@ -40,7 +40,7 @@ function renderProducts(items) {
         <p>${product.description}</p>
         <div class="product-bottom">
           <span>${preco || "Preço em breve"}</span>
-          <a href="produto.html?id=${product.id}" aria-label="Ver detalhes de ${product.name}">Ver produto ↗</a>
+          <a href="produtos/${product.id}.html" aria-label="Ver detalhes de ${product.name}">Ver produto ↗</a>
         </div>
       </div>
     </article>`;

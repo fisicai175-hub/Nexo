@@ -226,6 +226,92 @@ def js(cabecalho, nome, dados):
     return f"{cabecalho}\n\nconst {nome} = {corpo};\n"
 
 
+
+URL_BASE = "https://fisicai175-hub.github.io/Nexo/"
+
+
+def html_escape(valor):
+    return (str(valor or "").replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;").replace("'", "&#39;"))
+
+
+def gerar_pagina_produto(produto):
+    pid = produto["id"]
+    nome = html_escape(produto["name"])
+    descricao = html_escape(produto.get("lead") or produto.get("description") or f"Conheça {produto['name']} no Nexo.")
+    url = URL_BASE + f"produtos/{pid}.html"
+    imagem = produto.get("image")
+    imagem_abs = URL_BASE + imagem if imagem else None
+    json_ld = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": produto["name"],
+        "description": produto.get("lead") or produto.get("description") or f"Conheça {produto['name']} no Nexo.",
+        "category": produto.get("subcategory") or produto.get("category"),
+        "url": url,
+    }
+    if imagem_abs:
+        json_ld["image"] = imagem_abs
+    json_ld_text = json.dumps(json_ld, ensure_ascii=False).replace("</", "<\\/")
+    imagem_meta = f'<meta property="og:image" content="{imagem_abs}">' if imagem_abs else ""
+    imagem_html = (f'<img src="../{html_escape(imagem)}" alt="{html_escape(produto.get("imageAlt") or produto["name"])}" loading="lazy">'
+                   if imagem else "")
+    specs_html = "".join(
+        f'<div class="spec-row"><span>{html_escape(item["label"])}</span><span>{html_escape(item["value"])}</span></div>'
+        for item in produto.get("specs", [])
+    )
+    pros_html = "".join(f'<li>{html_escape(item)}</li>' for item in produto.get("pros", []))
+    cons_html = "".join(f'<li>{html_escape(item)}</li>' for item in produto.get("cons", []))
+    conteudo_inicial = f'''<nav class="breadcrumbs" aria-label="Caminho de navegação"><a href="../index.html">Início</a><span> / </span><a href="../index.html#descobrir">Descobrir</a><span> / </span><span>{nome}</span></nav>
+  <div class="product-page">
+    <section class="product-overview"><div class="product-gallery">{imagem_html}</div>
+      <div class="product-summary"><span class="product-category">{html_escape(produto.get("category"))}</span><h1>{nome}</h1><p class="product-lead">{descricao}</p></div>
+    </section>
+    <section class="detail-section"><div class="detail-heading"><h2>Vantagens e limitações</h2></div>
+      <div class="detail-grid detail-grid-two"><article class="detail-card"><h3>Vantagens</h3>{f'<ul class="check-list">{pros_html}</ul>' if pros_html else '<p>Informações em atualização.</p>'}</article>
+      <article class="detail-card"><h3>Limitações</h3>{f'<ul class="check-list">{cons_html}</ul>' if cons_html else '<p>Informações em atualização.</p>'}</article></div>
+    </section>
+    <section class="detail-section"><div class="detail-heading"><h2>Especificações</h2></div><div class="spec-table">{specs_html if specs_html else '<p>Especificações em atualização.</p>'}</div></section>
+  </div>'''
+    return f'''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" id="meta-description" content="{descricao}">
+  <meta name="theme-color" content="#080d19">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="Nexo">
+  <meta property="og:title" content="{nome} — Nexo">
+  <meta property="og:description" content="{descricao}">
+  <meta property="og:url" content="{url}">
+  {imagem_meta}
+  <link rel="canonical" href="{url}">
+  <title>{nome} — Nexo</title>
+  <script type="application/ld+json">{json_ld_text}</script>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/produtos.js" defer></script>
+  <script src="../js/ofertas.js" defer></script>
+  <script src="../js/historico.js" defer></script>
+  <script src="../js/dados.js" defer></script>
+  <script src="../js/produto.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="Nexo - página inicial"><span class="brand-mark">N</span><span>nexo<span class="brand-period">.</span></span></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a class="nav-link" href="../index.html#inicio">Início</a><a class="nav-link" href="../index.html#categorias">Categorias</a>
+      <a class="nav-link active" href="../index.html#descobrir">Descobrir</a><a class="nav-link" href="../index.html#sobre">Sobre o Nexo</a>
+    </nav>
+    <a class="header-action" href="../index.html#descobrir">Voltar ao catálogo <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="container" id="product-root">{conteudo_inicial}</main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="../index.html"><span class="brand-mark">N</span><span>nexo<span class="brand-period">.</span></span></a><p>Descubra melhor. Escolha com confiança.</p><span class="footer-copy">© 2026 Nexo. Protótipo experimental.</span></div></footer>
+</body>
+</html>'''
+
+
 def main():
     ap = argparse.ArgumentParser(description="Gera os arquivos de dados do site Nexo a partir da planilha.")
     ap.add_argument("--planilha", default=str(RAIZ / "dados" / "nexo-planilha.xlsx"))
@@ -255,6 +341,23 @@ def main():
         + f"const LOJAS = {json.dumps(lojas, ensure_ascii=False, indent=2)};\n\n"
         + f"const OFERTAS = {json.dumps(ofertas, ensure_ascii=False, indent=2)};\n", encoding="utf-8")
     (saida / "historico.js").write_text(js(aviso_topo + "\n// Histórico de preços: somente registros reais, com data e fonte.", "HISTORICO", historico), encoding="utf-8")
+
+    # Gera uma página HTML indexável para cada produto cadastrado.
+    pasta_paginas = RAIZ / "produtos"
+    pasta_paginas.mkdir(parents=True, exist_ok=True)
+    slugs_atuais = {p["id"] for p in produtos}
+    for produto in produtos:
+        (pasta_paginas / f"{produto['id']}.html").write_text(gerar_pagina_produto(produto), encoding="utf-8")
+
+    # Sitemap do site de projeto publicado na subpasta /Nexo/.
+    urls = [URL_BASE, *(URL_BASE + f"produtos/{p['id']}.html" for p in produtos)]
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
+    sitemap += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    sitemap += "".join(f"  <url><loc>{html_escape(u)}</loc></url>\n" for u in urls)
+    sitemap += "</urlset>\n"
+    (RAIZ / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    print(f"Páginas individuais geradas: {len(produtos)}")
+    print(f"Sitemap gerado: {RAIZ / 'sitemap.xml'}")
     print(f"Arquivos gravados em {saida}")
 
 

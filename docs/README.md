@@ -55,8 +55,9 @@ Foi adicionada `produtos/smartphone-nova.html`, uma primeira página de detalhes
 ## Evolução 03 — Dados centralizados e página única de produto
 
 - `js/produtos.js`: base única com todos os produtos (nome, categoria, vantagens, limitações, ficha técnica e dados de afiliado).
-- `produto.html`: um único modelo de página, aberto por `produto.html?id=<id-do-produto>`. Corrige o problema de todos os cards abrirem o Smartphone Nova.
-- `js/produto.js`: monta a página a partir dos dados.
+- `produto.html`: modelo dinâmico antigo, mantido para compatibilidade com links no formato `produto.html?id=<id-do-produto>`.
+- `produtos/<id>.html`: páginas HTML individuais geradas automaticamente para cada produto, com título, descrição, canonical e dados estruturados.
+- `js/produto.js`: monta a experiência interativa tanto nas páginas individuais quanto no modelo antigo.
 - Botão de compra: preencha `affiliate.url` (e `store`, `price`, `updatedAt`) no produto. Enquanto estiver vazio, o botão aparece desativado como "Link de afiliado em breve".
 - Os links de afiliado usam `rel="sponsored nofollow noopener"` e a página exibe o aviso de comissão.
 - `produtos/smartphone-nova.html` virou um redirecionamento, para não quebrar links antigos.
@@ -121,7 +122,8 @@ Agora os produtos são cadastrados em uma planilha, não no código.
 ### Fluxo de trabalho
 1. Edite a planilha (novo produto, nova oferta, novo preço no Historico) e salve.
 2. Na pasta do projeto, rode `python3 ferramentas/gerar_dados.py` (na primeira vez, `pip install openpyxl`).
-3. Abra o `index.html` para conferir e publique.
+3. O gerador atualiza os arquivos JS, cria uma página `produtos/<id>.html` para cada produto e atualiza `sitemap.xml`.
+4. Abra `index.html` e as páginas de produto para conferir; depois publique a pasta `docs` no GitHub Pages.
 
 Use `--simular` para só validar sem gravar nada.
 
@@ -135,3 +137,14 @@ Use `--simular` para só validar sem gravar nada.
 - Os três arquivos em `js/` passam a ser gerados: não edite à mão, as alterações seriam perdidas.
 - Guarde cópias da planilha. Ela é agora a sua base de dados.
 - O selo do card é opcional; se ficar vazio, o card não mostra etiqueta.
+
+
+## Evolução 10 — Preparação para indexação no Google
+
+- Cada produto cadastrado na planilha passa a ter uma URL estática própria: `produtos/<id>.html`.
+- As páginas geradas incluem título e descrição próprios, URL canonical, metadados Open Graph e Schema.org `Product` com informações existentes na planilha.
+- `sitemap.xml` é atualizado automaticamente com a página inicial e todas as páginas individuais.
+- O catálogo e os links de comparação apontam para as novas URLs. O modelo antigo `produto.html?id=...` continua disponível para compatibilidade.
+- O site é um GitHub Pages de projeto (`/Nexo/`). Um `robots.txt` colocado dentro desta pasta seria servido em `/Nexo/robots.txt`, não na raiz do domínio `github.io`; por isso não foi criado um arquivo que daria uma falsa impressão de controlar o rastreamento do domínio.
+
+Depois de publicar, envie `https://fisicai175-hub.github.io/Nexo/sitemap.xml` no Google Search Console. O envio do sitemap ajuda a descoberta das URLs, mas não garante indexação ou posicionamento.

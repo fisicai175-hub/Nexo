@@ -66,7 +66,7 @@ const OFERTAS = [
     "store": "mercado-livre",
     "url": "https://meli.la/167ZTJA",
     "affiliate": true,
-    "note": "preço varia conforme vendedor e estado do produto ( Seminovo , Novo )"
+    "note": "preço varia conforme vendedor e estado ( seminovo, novo )"
   },
   {
     "id": "ml-xbox-series-s",
@@ -74,6 +74,6 @@ const OFERTAS = [
     "store": "mercado-livre",
     "url": "https://meli.la/19wXNbV",
     "affiliate": true,
-    "note": "preço varia conforme vendedor e estado do produto ( Seminovo , Novo )"
+    "note": "preço varia conforme vendedor e estado ( seminovo, novo )"
   }
 ];
